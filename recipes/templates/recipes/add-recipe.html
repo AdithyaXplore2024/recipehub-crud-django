@@ -1,0 +1,49 @@
+{% extends 'recipes/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <a href="{% url 'home' %}" class="my-3 btn btn-dark btn-sm">Go Back</a>
+        <div class="card shadow-lg">
+            <div class="card-body">
+              
+                <form method="POST" enctype="multipart/form-data" action="">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Title</label>
+                        <input required type="text" name="title" class="form-control" placeholder="Enter a title">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Servings</label>
+                        <input required type="text" name="servings" class="form-control" placeholder="Servings number">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Ingredients</label>
+                        <input required type="text" name="ingredients" class="form-control" placeholder="Ingredients">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Cooking Time</label>
+                        <input required type="text" name="cooking_time" class="form-control" placeholder="Timelimit of Cooking">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Food Size</label>
+                        <input required type="text" name="food_size" class="form-control">
+                    </div>
+
+                    <label class="form-label font-weight-bold">Upload Image:</label>
+                        <input required type="file" name="image-file" class="form-control" id="customFile" />
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-block mb-4">submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

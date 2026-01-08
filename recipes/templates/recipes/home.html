@@ -1,0 +1,22 @@
+{% extends 'recipes/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+       
+<div class="background">
+    </div>
+    <div class="header">
+        <nav>
+            <h1 style="font-size: 40px;font-family: papyrus;"><b>Recipe Hub</b></h1>
+            <ul><b>
+                <li> <a class="active" href="#home">HOME</a> </li>
+                <li> <a href="{% url 'recipe-list' %}" >View All Recipes</a></li>
+                <li> <a href="{% url 'add-recipe' %}">ADD RECIPE +</a> </li></b>
+            </ul>
+        </nav>
+    </div>
+    </div>
+</div>
+{% endblock %}

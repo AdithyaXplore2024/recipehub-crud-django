@@ -1,0 +1,39 @@
+{% extends 'recipes/base.html' %} {% block content %}
+<div class="container mt-4">
+  <a
+    style="margin-left: 80%; color: black; background-color: white"
+    href="{% url 'home' %}"
+    class="my-3 btn btn-dark btn-sm"
+    >← Home</a
+  >
+  <h2 style="text-align: center; color: white" class="mb-4">All Recipes</h2>
+
+  <div class="row">
+    {% for recipe in recipes %}
+    <div class="col-md-4 mb-4">
+      <div class="card">
+        <img
+          src="{{ recipe.image.url }}"
+          class="card-img-top"
+          alt="{{ recipe.title }}"
+          style="height: 250px; object-fit: cover"
+        />
+        <div class="card-body">
+          <h5 class="card-title">{{ recipe.title }}</h5>
+          <p class="card-text">
+            <b>Cooking Time:</b> {{ recipe.cooking_time }}
+          </p>
+          <a
+            href="{% url 'recipe-detail' recipe.id %}"
+            class="btn btn-primary btn-sm"
+            >View Details</a
+          >
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p>No recipes available.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

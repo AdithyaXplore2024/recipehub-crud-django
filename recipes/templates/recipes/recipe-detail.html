@@ -1,0 +1,24 @@
+{% extends 'recipes/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="card" style="margin: 30px;">
+        <div class="row g-0">
+          <div class="col-md-4">
+            <img style="margin-top: 40px; padding: 20px;" src="{{ recipe.image.url }}" class="img-fluid rounded-start" alt="Recipe" height="500px" width="400px">
+          </div>
+
+          <div class="col-md-8">
+            <a href="{% url 'recipe-list' %}" class="my-3 btn btn-dark btn-sm">← Go Back</a>
+       <b><h2 style="text-align: center; font-family: arial;" class="card-title">{{ recipe.title }}</h2></b>
+                <h4>Servings:</h4><h5>{{ recipe.servings}}</h5> 
+                <h4>Ingredients:</h4><h6>{{ recipe.ingredients}}</h6> 
+                <h4>Cooking Time:</h4><h5>{{ recipe.cooking_time }}</h5> 
+                <h4>Food Size:</h4><h5>{{ recipe.food_size }}</h5> <br>
+            </div>
+          </div>
+        </div>
+      </div>
+{% endblock %}
